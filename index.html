@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>مزاد السيارات</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "login.html";
+}
+</script>
+<div class="container">
+    <h1>🚗 مزاد السيارات من أمريكا</h1>
+
+    <div class="cars">
+
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a">
+            <h2>Toyota Camry 2022</h2>
+            <p>السعر الحالي: <strong id="price1">3500</strong> $</p>
+            <p>⏳ الوقت المتبقي: <span id="timer1">02:00</span></p>
+            <button onclick="bid(1)">زايد الآن</button>
+        </div>
+
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
+            <h2>BMW X5 2021</h2>
+            <p>السعر الحالي: <strong id="price2">8200</strong> $</p>
+            <p>⏳ الوقت المتبقي: <span id="timer2">02:00</span></p>
+            <button onclick="bid(2)">زايد الآن</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+let times = {
+    1: 120,
+    2: 120
+};
+
+function bid(carId) {
+    if (times[carId] <= 0) return;
+    let price = document.getElementById("price" + carId);
+    price.innerText = parseInt(price.innerText) + 100;
+}
+
+setInterval(function () {
+    for (let id in times) {
+        if (times[id] <= 0) continue;
+
+        times[id]--;
+
+        let m = Math.floor(times[id] / 60);
+        let s = times[id] % 60;
+
+        document.getElementById("timer" + id).innerText =
+            m + ":" + (s < 10 ? "0" : "") + s;
+
+        if (times[id] === 0) {
+            let btn = document.querySelector(button[onclick="bid(${id})"]);
+            btn.disabled = true;
+            btn.innerText = "انتهى المزاد";
+        }
+    }
+}, 1000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #eef1f5;
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 0;
+}
+
+h1 {
+    text-align: center;
+    color: #1e2a38;
+    margin-bottom: 40px;
+}
+
+/* ترتيب السيارات */
+.cars {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* كرت السيارة */
+.car-card {
+    background: white;
+    width: 320px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* صورة السيارة */
+.car-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* محتوى الكرت */
+.car-card h2 {
+    margin: 15px;
+    color: #222;
+}
+
+.car-card p {
+    margin: 10px 15px;
+    color: #555;
+    font-size: 15px;
+}
+
+/* زر */
+.car-card button {
+    width: calc(100% - 30px);
+    margin: 15px;
+    padding: 12px;
+    font-size: 16px;
+    background: linear-gradient(135deg, #ff9800, #f57c00);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.car-card button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+/* الحقول */
+input {
+    width: calc(100% - 30px);
+    margin: 10px 15px;
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
